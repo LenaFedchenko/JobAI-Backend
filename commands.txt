@@ -1,0 +1,10 @@
+генерация сикрет кея
+python -c "import secrets; print(secrets.token_hex(32))"
+
+docker compose up -d pg
+docker compose down
+
+alembic init -t async alembic
+python -m alembic revision --autogenerate -m "create users table"
+python -m alembic upgrade head
+

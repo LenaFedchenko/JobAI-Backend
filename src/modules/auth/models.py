@@ -1,7 +1,8 @@
 import datetime
+from typing import List
 
 from sqlalchemy import String, DateTime
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from core.base import Base
 
@@ -15,4 +16,8 @@ class User(Base):
     created_at: Mapped[datetime.datetime] = mapped_column(
         DateTime,
         default=datetime.datetime.utcnow,
+    )
+    resumes = relationship(
+        "Resume",
+        back_populates="user",
     )

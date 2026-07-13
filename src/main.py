@@ -1,14 +1,8 @@
-# 11. Подключи router в main.py
-# В main.py должно быть только главное:
-# создать FastAPI app
-# подключить auth router
-# добавить тестовый root route
-# main.py не должен быть большим.
 import uvicorn
 
 from core import settings
-from modules import auth_router
 from fastapi import FastAPI
+from modules import auth_router, resume_router
 
 app = FastAPI(
     title="JobAI"
@@ -16,6 +10,9 @@ app = FastAPI(
 
 app.include_router(
     auth_router
+)
+app.include_router(
+    resume_router
 )
 @app.get("/")
 async def root():

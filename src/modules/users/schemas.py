@@ -1,16 +1,3 @@
-# 7. Сделай schemas.py
-# В этом файле будут Pydantic-схемы.
-# Для старта нужны:
-# схема регистрации
-# схема логина
-# схема ответа пользователя
-# схема токена
-# Разделяй данные так:
-# UserRegister — что приходит при регистрации
-# UserLogin — что приходит при логине
-# UserRead — что отдаёшь наружу
-# Token — что отдаёшь после авторизации
-# Важно: наружу нельзя отдавать hashed_password.
 from pydantic import BaseModel, EmailStr, ConfigDict
 
 
@@ -28,6 +15,7 @@ class UserReadSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     full_name: str
     email: EmailStr
+    password: bytes
 
 class TokenSchema(BaseModel):
     access_token: str

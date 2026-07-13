@@ -1,4 +1,6 @@
 import os
+from pathlib import Path
+
 from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import PostgresDsn
@@ -15,9 +17,15 @@ class DataBaseConfig(BaseModel):
     pool_size: int = 10
 
 class JWTConfig(BaseModel):
-    secret_key: str
-    algorithm: str = 'HS256'
-    expires_in: int
+    private_key_path: Path = Path(
+        os.path.join(os.path.dirname(__file__), "..", "..", "..", ".jwt-private.pem")
+    )
+    public_key_path: Path = Path(
+        os.path.join(os.path.dirname(__file__), "..", "..", "..", ".jwt-public.pem")
+    )
+
+    algorithm: str = 'RS256'
+    access_token_expires_minutes: int = 15
 
 path_env = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..", ".env")
@@ -31,6 +39,6 @@ class Settings(BaseSettings):
     )
     run: RunConfig = RunConfig()
     db: DataBaseConfig
-    jwt: JWTConfig
+    jwt: JWTConfig = JWTConfig()
 
 settings = Settings()

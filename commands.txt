@@ -8,3 +8,8 @@ alembic init -t async alembic
 python -m alembic revision --autogenerate -m "create users table"
 python -m alembic upgrade head
 
+
+
+openssl genrsa -out jwt-private.pem 2048
+openssl rsa -in jwt-private.pem -outform PEM -pubout -out jwt-public.pem
+

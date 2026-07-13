@@ -2,7 +2,8 @@
 .env
 .env.*
 !.env.example
-
+jwt-private.pem
+jwt-public.pem
 # Virtual environments
 venv/
 .venv/

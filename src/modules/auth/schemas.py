@@ -13,9 +13,9 @@ class LoginSchema(BaseModel):
 
 class UserReadSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
-    full_name: str
+    id: int
     email: EmailStr
-    password: bytes
+    username: str
 
 class TokenSchema(BaseModel):
     access_token: str

@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.modules.users.models import User
+from modules.auth.models import User
 
 
 async def find_user_by_email(

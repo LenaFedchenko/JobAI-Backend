@@ -3,9 +3,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from core import settings
 from .utils.jwt_tool import encode_jwt
-from modules.users import RegisterSchema, LoginSchema
-from modules.users.repository import find_user_by_email, create_user
-from modules.users.utils.password import hash_password, validate_password
+from modules.auth import RegisterSchema, LoginSchema
+from modules.auth.repository import find_user_by_email, create_user
+from modules.auth.utils.password import hash_password, validate_password
 
 
 async def registration(user: RegisterSchema, db: AsyncSession):

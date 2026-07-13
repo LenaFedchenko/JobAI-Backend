@@ -18,10 +18,10 @@ class DataBaseConfig(BaseModel):
 
 class JWTConfig(BaseModel):
     private_key_path: Path = Path(
-        os.path.join(os.path.dirname(__file__), "..", "..", "..", ".jwt-private.pem")
+        os.path.join(os.path.dirname(__file__), "..", "..", "jwt-private.pem")
     )
     public_key_path: Path = Path(
-        os.path.join(os.path.dirname(__file__), "..", "..", "..", ".jwt-public.pem")
+        os.path.join(os.path.dirname(__file__), "..", "..", "jwt-public.pem")
     )
 
     algorithm: str = 'RS256'

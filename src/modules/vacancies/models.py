@@ -35,3 +35,7 @@ class Vacancy(Base):
         "User",
         back_populates="vacancies",
     )
+    applications = relationship(
+        "Application",
+        back_populates="vacancy",
+    )

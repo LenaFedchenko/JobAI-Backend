@@ -1,15 +1,15 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from core import db_helper
-from modules.auth import get_current_user, User
+from src.core import db_helper
+from src.modules.auth import get_current_user, User
 from .shemas import (
     ResumeCreateSchema,
     ResumeUpdateSchema,
     ResumeReadSchema,
 )
-from modules.resumes.use_cases import (
-    create_resume_use,
+from src.modules.resumes.use_cases import (
+    creating_resume_use,
     get_resumes as get_resumes_use,
     get_resume as get_resume_use,
     update_resume_use,
@@ -29,7 +29,7 @@ async def create_resume_handler(
     db: AsyncSession = Depends(db_helper.session_getter),
     current_user: User = Depends(get_current_user),
 ):
-    created_resume = await create_resume_use(
+    created_resume = await creating_resume_use(
         db=db,
         resume=resume,
         current_user=current_user,

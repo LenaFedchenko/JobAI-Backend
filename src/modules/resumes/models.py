@@ -3,7 +3,7 @@ import datetime
 from sqlalchemy import String, Text, ForeignKey, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from core import Base
+from src.core import Base
 
 
 class Resume(Base):

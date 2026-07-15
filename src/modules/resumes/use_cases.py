@@ -1,9 +1,9 @@
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from modules.auth import User
-from modules.resumes import Resume
-from modules.resumes.repository import (
+from src.modules.auth import User
+from src.modules.resumes import Resume
+from src.modules.resumes.repository import (
     get_user_resumes,
     get_resume_by_id,
     create_resume,
@@ -44,7 +44,7 @@ async def get_resume(
     return resume
 
 
-async def create_resume_use(
+async def creating_resume_use(
     db: AsyncSession,
     resume: ResumeCreateSchema,
     current_user: User,

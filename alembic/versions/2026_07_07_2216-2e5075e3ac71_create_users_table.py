@@ -1,4 +1,4 @@
-"""create auth table
+"""create users table
 
 Revision ID: 2e5075e3ac71
 Revises:
@@ -20,21 +20,21 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     op.create_table(
-        "auth",
+        "users",
+        sa.PrimaryKeyConstraint("id"),
         sa.Column("id", sa.Integer(), nullable=False),
         sa.Column("email", sa.String(length=255), nullable=False),
         sa.Column("username", sa.String(length=100), nullable=False),
         sa.Column("hashed_password", sa.String(length=255), nullable=False),
         sa.Column("created_at", sa.DateTime(), nullable=False),
-        sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index(op.f("ix_users_email"), "auth", ["email"], unique=True)
+    op.create_index(op.f("ix_users_email"), "users", ["email"], unique=True)
     op.create_index(
-        op.f("ix_users_username"), "auth", ["username"], unique=True
+        op.f("ix_users_username"), "users", ["username"], unique=True
     )
 
 
 def downgrade() -> None:
-    op.drop_index(op.f("ix_users_username"), table_name="auth")
-    op.drop_index(op.f("ix_users_email"), table_name="auth")
-    op.drop_table("auth")
+    op.drop_index(op.f("ix_users_username"), table_name="users")
+    op.drop_index(op.f("ix_users_email"), table_name="users")
+    op.drop_table("users")

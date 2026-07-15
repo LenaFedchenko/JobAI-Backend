@@ -1,2 +1,3 @@
 from .auth import router as auth_router
 from .resumes import resume_router
+from .vacancies import vacancy_router

@@ -10,10 +10,10 @@
 # /me — возвращает текущего пользователя по токену
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from core import db_helper
-from modules.auth import RegisterSchema, LoginSchema, UserReadSchema, User, TokenSchema
-from modules.auth.dependencies import get_current_user
-from modules.auth.use_cases import registration, authorization
+from src.core import db_helper
+from src.modules.auth import RegisterSchema, LoginSchema, UserReadSchema, User, TokenSchema
+from src.modules.auth.dependencies import get_current_user
+from src.modules.auth.use_cases import registration, authorization
 
 router = APIRouter(
     prefix="/auth",

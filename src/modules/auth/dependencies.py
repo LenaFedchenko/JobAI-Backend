@@ -3,10 +3,10 @@ from fastapi import Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from core import db_helper
-from modules.auth import User
-from modules.auth.repository import find_user_by_id
-from modules.auth.utils import decode_jwt
+from src.core import db_helper
+from src.modules.auth import User
+from src.modules.auth.repository import find_user_by_id
+from src.modules.auth.utils import decode_jwt
 
 http_bearer = HTTPBearer()
 def get_current_payload_token_user(creds : HTTPAuthorizationCredentials = Depends(http_bearer)) -> dict:

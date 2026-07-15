@@ -1,11 +1,11 @@
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from core import settings
+from src.core import settings
 from .utils.jwt_tool import encode_jwt
-from modules.auth import RegisterSchema, LoginSchema
-from modules.auth.repository import find_user_by_email, create_user
-from modules.auth.utils.password import hash_password, validate_password
+from src.modules.auth import RegisterSchema, LoginSchema
+from src.modules.auth.repository import find_user_by_email, create_user
+from src.modules.auth.utils.password import hash_password, validate_password
 
 
 async def registration(user: RegisterSchema, db: AsyncSession):

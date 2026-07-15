@@ -4,7 +4,7 @@ from typing import List
 from sqlalchemy import String, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from core.base import Base
+from src.core.base import Base
 
 
 class User(Base):
@@ -19,5 +19,9 @@ class User(Base):
     )
     resumes = relationship(
         "Resume",
+        back_populates="user",
+    )
+    vacancies = relationship(
+        "Vacancy",
         back_populates="user",
     )

@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from modules.resumes import Resume
+from src.modules.resumes import Resume
 
 
 async def create_resume(

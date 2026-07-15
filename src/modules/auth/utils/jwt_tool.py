@@ -1,7 +1,7 @@
 import jwt
 from datetime import datetime, timedelta, timezone
 
-from core.config import settings
+from src.core.config import settings
 
 def encode_jwt(
     payload: dict,

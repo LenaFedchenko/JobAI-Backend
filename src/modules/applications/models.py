@@ -1,11 +1,3 @@
-# 2. Сделай модель Application
-# id user_id resume_id vacancy_id status notes created_at updated_at
-# Связи:
-# Application принадлежит одному User Application связан с одним Resume Application связан с одной Vacancy
-# Внешние ключи:
-# user_id → users.id resume_id → resumes.id vacancy_id → vacancies.id
-# status по умолчанию:
-# applied
 from datetime import datetime
 from sqlalchemy import String, Text, ForeignKey, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -49,5 +41,9 @@ class Application(Base):
 
     vacancy = relationship(
         "Vacancy",
+        back_populates="applications",
+    )
+    analysis = relationship(
+        "Analysis",
         back_populates="applications",
     )

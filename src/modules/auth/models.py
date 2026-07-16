@@ -28,3 +28,7 @@ class User(Base):
         "Application",
         back_populates="user"
     )
+    analyses = relationship(
+        "Analysis",
+        back_populates="user",
+    )

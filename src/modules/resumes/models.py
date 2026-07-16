@@ -38,3 +38,7 @@ class Resume(Base):
         "Application",
         back_populates="resume",
     )
+    analysis = relationship(
+        "Analysis",
+        back_populates="resume",
+    )

@@ -13,6 +13,7 @@ from src.modules.auth.models import User
 from src.modules.resumes.models import Resume
 from src.modules.vacancies.models import Vacancy
 from src.modules.applications.models import Application
+from src.modules.analyses.models import Analysis
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config

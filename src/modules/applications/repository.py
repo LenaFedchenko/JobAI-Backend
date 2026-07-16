@@ -3,8 +3,8 @@ import datetime
 from sqlalchemy import select, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from modules.applications import Application
-from modules.applications.schemas import ApplicationCreateSchema
+from src.modules.applications import Application
+from src.modules.applications.schemas import ApplicationCreateSchema
 
 
 async def create_application(

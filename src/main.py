@@ -2,7 +2,7 @@ import uvicorn
 
 from src.core import settings
 from fastapi import FastAPI
-from src.modules import auth_router, resume_router, vacancy_router
+from src.modules import auth_router, resume_router, vacancy_router, applications_router
 
 app = FastAPI(
     title="JobAI"
@@ -16,6 +16,9 @@ app.include_router(
 )
 app.include_router(
     vacancy_router
+)
+app.include_router(
+    applications_router
 )
 @app.get("/")
 async def root():

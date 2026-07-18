@@ -37,14 +37,15 @@ class Analysis(Base):
     )
     user = relationship(
         "User",
-        back_populates="analysis",
+        back_populates="analyses",
     )
+
     resume = relationship(
         "Resume",
-        back_populates="analysis",
+        back_populates="analyses",
     )
 
     vacancy = relationship(
         "Vacancy",
-        back_populates="analysis",
+        back_populates="analyses",
     )

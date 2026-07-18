@@ -5,6 +5,12 @@ from sqlalchemy import String, Text, Integer, ForeignKey, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.core import Base
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from src.modules.analyses.models import Analysis
+    from src.modules.applications.models import Application
+    from src.modules.auth.models import User
 
 
 class Vacancy(Base):
@@ -39,7 +45,7 @@ class Vacancy(Base):
         "Application",
         back_populates="vacancy",
     )
-    analysis = relationship(
+    analyses: Mapped[list["Analysis"]] = relationship(
         "Analysis",
-        back_populates="vacancies",
+        back_populates="vacancy",
     )

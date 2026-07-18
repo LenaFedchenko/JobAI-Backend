@@ -43,7 +43,3 @@ class Application(Base):
         "Vacancy",
         back_populates="applications",
     )
-    analysis = relationship(
-        "Analysis",
-        back_populates="applications",
-    )

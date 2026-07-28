@@ -26,19 +26,17 @@ async def create_vacancy(
     return created
 
 @router.get("", response_model=list[VacancyReadSchema])
-async def get_vacancies(db: AsyncSession = Depends(db_helper.session_getter), current_user: User = Depends(get_current_user)):
+async def get_vacancies(db: AsyncSession = Depends(db_helper.session_getter)):
     all_vacancies = await getting_my_vacancies(
-        db=db,
-        current_user=current_user
+        db=db
     )
     return all_vacancies
 
 @router.get("/{id_vac}", response_model=VacancyReadSchema)
-async def getting_by_id_vac(id_vac: int, db: AsyncSession = Depends(db_helper.session_getter), current_user: User = Depends(get_current_user)):
+async def getting_by_id_vac(id_vac: int, db: AsyncSession = Depends(db_helper.session_getter)):
     vacancy = await getting_vacancy_by_id(
         db=db,
-        id_vacancy=id_vac,
-        current_user=current_user,
+        id_vacancy=id_vac
     )
     return vacancy
 

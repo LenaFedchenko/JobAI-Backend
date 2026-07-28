@@ -22,12 +22,10 @@ async def creating_vacancy(
 
 
 async def getting_my_vacancies(
-    db: AsyncSession,
-    current_user: User,
+    db: AsyncSession
 ) -> list[Vacancy]:
     vacancies = await get_user_vacancies(
-        db=db,
-        user_id=current_user.id,
+        db=db
     )
 
     return vacancies
@@ -36,7 +34,6 @@ async def getting_my_vacancies(
 async def getting_vacancy_by_id(
     db: AsyncSession,
     id_vacancy: int,
-    current_user: User,
 ) -> Vacancy:
     vacancy = await get_vacancy_by_id(
         db=db,
@@ -49,11 +46,6 @@ async def getting_vacancy_by_id(
             detail="Vacancy not found",
         )
 
-    if vacancy.user_id != current_user.id:
-        raise HTTPException(
-            status_code=403,
-            detail="Access denied",
-        )
 
     return vacancy
 

@@ -27,9 +27,8 @@ async def create_vacancy(
 
 async def get_user_vacancies(
         db: AsyncSession,
-        user_id: int
 ):
-    stmt = select(Vacancy).where(Vacancy.user_id == user_id)
+    stmt = select(Vacancy).order_by(Vacancy.created_at.desc())
     result = await db.execute(stmt)
     return list(result.scalars().all())
 
